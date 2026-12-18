@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0a1020">
+<title>DREAT | Play, Watch, Listen</title>
+<style>
+:root{--bg:#0a1020;--panel:#121d33;--panel2:#1a2945;--line:#2a3b5d;--text:#f2f6ff;--muted:#a9b8d2;--cyan:#38e0d0;--purple:#9878ff}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% -10%,#28396d 0,transparent 34%),var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,Segoe UI,Arial}
+a{color:inherit}.wrap{max-width:1180px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:10;background:#0a1020ed;border-bottom:1px solid var(--line);backdrop-filter:blur(14px)}
+.nav{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.brand{font-size:27px;font-weight:1000;letter-spacing:4px;background:linear-gradient(90deg,var(--cyan),#b29bff);color:transparent;background-clip:text;text-decoration:none}
+nav{display:flex;gap:5px;flex-wrap:wrap}nav a{padding:9px 12px;text-decoration:none;color:var(--muted);border-radius:10px}nav a:hover{background:var(--panel2);color:white}
+.hero{padding:65px 0 42px;display:grid;grid-template-columns:1.4fr .8fr;gap:28px;align-items:center}
+.eyebrow{color:var(--cyan);font-weight:800;letter-spacing:2px;text-transform:uppercase;font-size:12px}
+h1{font-size:clamp(42px,7vw,76px);line-height:.98;margin:12px 0 18px;letter-spacing:-3px}
+.gradient{background:linear-gradient(90deg,#fff,var(--cyan),#b49bff);background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:17px;max-width:620px}
+.hero-card{background:linear-gradient(145deg,#1a2b4b,#15172e);border:1px solid #405078;border-radius:24px;padding:25px;box-shadow:0 25px 70px #0006}
+.orbit{height:155px;border-radius:18px;background:radial-gradient(circle at 50% 45%,#42e6d2 0 3%,#6856dc 4% 17%,transparent 18%),radial-gradient(circle at 50% 50%,#334b83,transparent 62%),linear-gradient(135deg,#111c37,#29234d);display:grid;place-items:center;font-size:62px}
+.hero-card h3{margin:15px 0 4px}.hero-card p{margin:0;color:var(--muted)}
+.btn{border:0;background:linear-gradient(90deg,#37d9cd,#8e78ff);color:#07111f;font-weight:850;padding:11px 17px;border-radius:11px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+section{padding:28px 0 42px;scroll-margin-top:85px}.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;flex-wrap:wrap;margin-bottom:18px}
+h2{font-size:27px;margin:0;letter-spacing:-.7px}.sub{color:var(--muted);margin:3px 0 0}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:linear-gradient(150deg,var(--panel),#10182a);border:1px solid var(--line);border-radius:17px;padding:17px;min-width:0}
+.card:hover{border-color:#7183bd;transform:translateY(-2px);transition:.18s}
+.game-icon{height:92px;border-radius:12px;background:linear-gradient(135deg,#263d69,#392c68);display:grid;place-items:center;font-size:43px;margin-bottom:12px}
+.card h3{margin:0 0 3px;font-size:17px}.card p{margin:0 0 13px;color:var(--muted);font-size:13px}
+.card .btn{font-size:13px;padding:8px 12px}
+.pill{font-size:11px;color:var(--cyan);background:#1a3c48;padding:4px 8px;border-radius:99px}
+.search{background:var(--panel);border:1px solid var(--line);color:white;padding:12px 14px;border-radius:11px;width:min(100%,300px);outline:none}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+textarea,input{font:inherit}.field{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:#0b1426;color:white;outline:none}
+.chatlog{height:210px;overflow:auto;background:#0b1426;border:1px solid var(--line);border-radius:12px;padding:12px;margin:12px 0}
+.msg{margin:7px 0;padding:8px 10px;border-radius:10px;background:#1a2945;max-width:90%;overflow-wrap:anywhere}.msg.you{margin-left:auto;background:#34406a}.small{font-size:12px;color:var(--muted)}
+footer{border-top:1px solid var(--line);padding:25px 0 40px;color:var(--muted);font-size:13px}
+.notice{border:1px solid #665b36;background:#2b2718;color:#f5df9b;padding:12px 14px;border-radius:12px;font-size:13px;margin-top:15px}
+@media(max-width:850px){.hero{grid-template-columns:1fr;padding-top:42px}.grid{grid-template-columns:repeat(2,1fr)}.two{grid-template-columns:1fr}}
+@media(max-width:480px){.grid{grid-template-columns:1fr 1fr;gap:9px}.card{padding:11px}.game-icon{height:72px}.nav{padding:10px 0}nav a{padding:7px;font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav">
+<a class="brand" href="#">DREAT</a>
+<nav><a href="#games">Games</a><a href="#ai">AI</a><a href="#movies">Movies</a><a href="#music">Music</a><a href="#chat">Chat</a></nav>
+</div></header>
+<main class="wrap">
+<div class="hero">
+<div><div class="eyebrow">Your all-in-one hangout</div><h1>Welcome to<br><span class="gradient">DREAT.</span></h1>
+<p class="lead">A place to play quick games, explore movies, listen to music, ask an AI-style helper, and hang out.</p>
+<a class="btn" href="#games">Explore games ↓</a> <a class="btn secondary" href="#ai">Try the AI</a></div>
+<div class="hero-card"><div class="orbit">✦</div><h3>One site. Lots to do.</h3><p>Pick a game, discover something to watch, or send a message in the demo chat.</p></div>
+</div>
+
+<section id="games">
+<div class="section-head"><div><div class="eyebrow">Game zone</div><h2>Lots of games</h2><p class="sub">Quick browser games made for this demo.</p></div><input id="gameSearch" class="search" placeholder="Search games..." aria-label="Search games"></div>
+<div class="grid" id="gameGrid">
+<article class="card" data-name="tic tac toe"><div class="game-icon">⭕</div><h3>Tic-Tac-Toe</h3><p>Challenge yourself on a 3×3 board.</p><button class="btn" onclick="openGame('Tic-Tac-Toe')">Play now</button></article>
+<article class="card" data-name="number guess"><div class="game-icon">🔢</div><h3>Number Guess</h3><p>Find the secret number from 1 to 100.</p><button class="btn" onclick="openGame('Number Guess')">Play now</button></article>
+<article class="card" data-name="reaction test"><div class="game-icon">⚡</div><h3>Reaction Test</h3><p>Test how quickly you can react.</p><button class="btn" onclick="openGame('Reaction Test')">Play now</button></article>
+<article class="card" data-name="click challenge"><div class="game-icon">👆</div><h3>Click Challenge</h3><p>How many clicks can you get in 10 seconds?</p><button class="btn" onclick="openGame('Click Challenge')">Play now</button></article>
+<article class="card" data-name="rock paper scissors"><div class="game-icon">✊</div><h3>Rock Paper Scissors</h3><p>Play a quick round against the computer.</p><button class="btn" onclick="openGame('Rock Paper Scissors')">Play now</button></article>
+<article class="card" data-name="coin flip"><div class="game-icon">🪙</div><h3>Coin Flip</h3><p>Call heads or tails.</p><button class="btn" onclick="openGame('Coin Flip')">Play now</button></article>
+<article class="card" data-name="dice roller"><div class="game-icon">🎲</div><h3>Dice Roller</h3><p>Roll a virtual six-sided die.</p><button class="btn" onclick="openGame('Dice Roller')">Play now</button></article>
+<article class="card" data-name="color memory"><div class="game-icon">🧠</div><h3>Color Memory</h3><p>Remember the color sequence.</p><button class="btn" onclick="openGame('Color Memory')">Play now</button></article>
+</div>
+<div class="card" id="gameBox" hidden style="margin-top:16px"><div class="section-head"><div><h3 id="gameTitle">Game</h3><p class="sub" id="gameDesc"></p></div><button class="btn secondary" onclick="closeGame()">Close game</button></div><div id="gameArea"></div></div>
+</section>
+
+<section id="ai"><div class="eyebrow">Ask away</div><h2>Dreat AI</h2><p class="sub">A simple built-in demo helper. It works offline and is not connected to a live AI service.</p>
+<div class="card" style="margin-top:16px"><div id="aiLog" class="chatlog"><div class="msg">🤖 Hey! I'm Dreat AI demo. Ask me for a game idea, a fun fact, or help with a school topic.</div></div><form id="aiForm" style="display:flex;gap:8px"><input id="aiInput" class="field" placeholder="Ask Dreat AI something..." required><button class="btn">Send</button></form></div>
+</section>
+
+<section id="movies"><div class="eyebrow">Watch list</div><h2>Movies & shows</h2><p class="sub">Find something to watch through official services.</p>
+<div class="grid" style="margin-top:16px">
+<div class="card"><div class="game-icon">🚀</div><h3>Spider-Man: Into the Spider-Verse</h3><p>Animated superhero adventure.</p><a class="btn" href="https://www.justwatch.com/us" target="_blank" rel="noopener">Find where to watch</a></div>
+<div class="card"><div class="game-icon">🐉</div><h3>How to Train Your Dragon</h3><p>Fantasy adventure.</p><a class="btn" href="https://www.justwatch.com/us" target="_blank" rel="noopener">Find where to watch</a></div>
+<div class="card"><div class="game-icon">🧱</div><h3>The LEGO Movie</h3><p>Animated comedy adventure.</p><a class="btn" href="https://www.justwatch.com/us" target="_blank" rel="noopener">Find where to watch</a></div>
+<div class="card"><div class="game-icon">🪄</div><h3>Harry Potter</h3><p>Fantasy film series.</p><a class="btn" href="https://www.justwatch.com/us" target="_blank" rel="noopener">Find where to watch</a></div>
+</div></section>
+
+<section id="music"><div class="eyebrow">Soundtrack</div><h2>Music corner</h2><p class="sub">Open a music service to find playlists and tracks.</p>
+<div class="grid" style="margin-top:16px">
+<div class="card"><div class="game-icon">🎧</div><h3>YouTube Music</h3><p>Explore mixes, albums and music videos.</p><a class="btn" href="https://music.youtube.com/" target="_blank" rel="noopener">Open music</a></div>
+<div class="card"><div class="game-icon">🎵</div><h3>Spotify</h3><p>Find playlists and discover artists.</p><a class="btn" href="https://open.spotify.com/" target="_blank" rel="noopener">Open Spotify</a></div>
+<div class="card"><div class="game-icon">📻</div><h3>SoundCloud</h3><p>Discover tracks and independent creators.</p><a class="btn" href="https://soundcloud.com/" target="_blank" rel="noopener">Open SoundCloud</a></div>
+<div class="card"><div class="game-icon">▶️</div><h3>YouTube</h3><p>Browse music and creator videos.</p><a class="btn" href="https://www.youtube.com/" target="_blank" rel="noopener">Open YouTube</a></div>
+</div></section>
+
+<section id="chat"><div class="eyebrow">Community corner</div><h2>Dreat chat</h2><p class="sub">A local demo chat on this device. It does not send messages to other people.</p>
+<div class="card" style="margin-top:16px"><div id="chatLog" class="chatlog"><div class="msg"><b>Dreat Bot:</b> Welcome! Keep it friendly and don't share personal information.</div></div><form id="chatForm" style="display:flex;gap:8px"><input id="chatName" class="field" style="max-width:130px" placeholder="Nickname" maxlength="18"><input id="chatInput" class="field" placeholder="Write a message..." maxlength="240" required><button class="btn">Send</button></form><p class="small">Demo only: messages disappear when you refresh. A real public chat needs a secure server, moderation, and reporting tools.</p></div>
+</section>
+<div class="notice">School note: DREAT is a normal entertainment website, not a way to bypass school network rules or website restrictions. Use it only where your school allows it.</div>
+</main>
+<footer><div class="wrap">© 2026 DREAT • Be respectful. Take breaks. Have fun.</div></footer>
+<script>
+const $=id=>document.getElementById(id);
+$("gameSearch").addEventListener("input",e=>{const q=e.target.value.toLowerCase();document.querySelectorAll("#gameGrid .card").forEach(c=>c.style.display=c.dataset.name.includes(q)?"":"none")});
+function openGame(name){$("gameBox").hidden=false;$("gameTitle").textContent=name;const area=$("gameArea");area.innerHTML="";
+if(name==="Number Guess"){let n=Math.floor(Math.random()*100)+1;area.innerHTML='<p>Guess a number from 1 to 100.</p><input class="field" id="guess" type="number" min="1" max="100" placeholder="Your guess"><button class="btn" id="guessBtn" style="margin-top:9px">Guess</button><p id="guessOut"></p>'; $("guessBtn").onclick=()=>{let v=+$("guess").value;$("guessOut").textContent=v===n?"Correct! 🎉":v<n?"Try higher!":"Try lower!";};}
+else if(name==="Tic-Tac-Toe"){let board=Array(9).fill(""),turn="X";area.innerHTML='<div id="ttt" style="display:grid;grid-template-columns:repeat(3,72px);gap:6px"></div><p id="tttOut">Your turn: X</p><button class="btn secondary" onclick="openGame(\\'Tic-Tac-Toe\\')">Restart</button>';let g=$("ttt");board.forEach((_,i)=>{let b=document.createElement("button");b.className="btn secondary";b.style.height="72px";b.style.fontSize="26px";b.textContent="";b.onclick=()=>{if(board[i]||winner())return;board[i]=turn;b.textContent=turn;if(winner())$("tttOut").textContent=turn+" wins!";else if(board.every(Boolean))$("tttOut").textContent="It's a draw!";else{turn=turn==="X"?"O":"X";$("tttOut").textContent="Turn: "+turn;}};g.append(b)});function winner(){return [[0,1,2],[3,4,5],[6,7,8],[0,3,6],[1,4,7],[2,5,8],[0,4,8],[2,4,6]].some(a=>board[a[0]]&&board[a[0]]===board[a[1]]&&board[a[1]]===board[a[2]])}}
+else if(name==="Reaction Test"){area.innerHTML='<p id="reactText">Press start, then wait for the panel to turn green.</p><button class="btn" id="reactBtn">Start</button>';let state=0,timer,start;$("reactBtn").onclick=()=>{if(state===0){state=1;$("reactBtn").disabled=true;$("reactText").textContent="Wait...";timer=setTimeout(()=>{state=2;start=performance.now();$("reactText").textContent="CLICK NOW!";$("reactBtn").disabled=false;$("reactBtn").textContent="CLICK";$("reactBtn").style.background="#39d98a"},1000+Math.random()*3000)}else if(state===2){$("reactText").textContent="Your reaction time: "+Math.round(performance.now()-start)+" ms";state=0;$("reactBtn").textContent="Try again";$("reactBtn").style.background="";}else if(state===1){clearTimeout(timer);$("reactText").textContent="Too soon! Try again.";state=0;$("reactBtn").disabled=false;$("reactBtn").textContent="Start"}}}
+else if(name==="Click Challenge"){area.innerHTML='<p>Click as fast as you can for 10 seconds.</p><h2 id="clickCount">0</h2><button class="btn" id="clickBtn">Start</button><p id="clickTime"></p>';let count=0,active=false;$("clickBtn").onclick=()=>{if(!active){count=0;active=true;$("clickCount").textContent=count;$("clickBtn").textContent="CLICK!";let end=Date.now()+10000;let tick=()=>{let left=Math.max(0,end-Date.now());$("clickTime").textContent=(left/1000).toFixed(1)+" seconds left";if(left<=0){active=false;$("clickBtn").textContent="Play again";$("clickTime").textContent="Final score: "+count+" clicks";}};let id=setInterval(()=>{tick();if(!active)clearInterval(id)},100)}else{count++;$("clickCount").textContent=count}}}
+else if(name==="Rock Paper Scissors"){area.innerHTML='<p>Choose one:</p><div style="display:flex;gap:8px;flex-wrap:wrap">'+["Rock","Paper","Scissors"].map(x=>'<button class="btn secondary rps">'+x+'</button>').join("")+'</div><p id="rpsOut"></p>';document.querySelectorAll(".rps").forEach(b=>b.onclick=()=>{let you=b.textContent,bot=["Rock","Paper","Scissors"][Math.floor(Math.random()*3)];let result=you===bot?"Draw":(you==="Rock"&&bot==="Scissors"||you==="Paper"&&bot==="Rock"||you==="Scissors"&&bot==="Paper")?"You win!":"Computer wins!";$("rpsOut").textContent="You: "+you+" • Computer: "+bot+" — "+result})}
+else if(name==="Coin Flip"){area.innerHTML='<button class="btn" id="flip">Flip coin</button><h2 id="flipOut">🪙</h2>';$("flip").onclick=()=>$("flipOut").textContent=Math.random()<.5?"Heads":"Tails"}
+else if(name==="Dice Roller"){area.innerHTML='<button class="btn" id="roll">Roll dice</button><h2 id="diceOut">🎲</h2>';$("roll").onclick=()=>$("diceOut").textContent=["⚀","⚁","⚂","⚃","⚄","⚅"][Math.floor(Math.random()*6)]}
+else{area.innerHTML='<p>Memorize this sequence: <b id="sequence">🔴 🔵 🟢</b></p><input class="field" id="memoryAnswer" placeholder="Type red blue green"><button class="btn" id="memoryCheck" style="margin-top:8px">Check</button><p id="memoryOut"></p>';$("memoryCheck").onclick=()=>$("memoryOut").textContent=$("memoryAnswer").value.toLowerCase().trim()==="red blue green"?"You remembered it! 🎉":"Not quite — try again."}
+$("gameBox").scrollIntoView({behavior:"smooth",block:"nearest"})}
+function closeGame(){$("gameBox").hidden=true}
+$("aiForm").addEventListener("submit",e=>{e.preventDefault();let q=$("aiInput").value.trim();if(!q)return;addMsg("aiLog","You: "+q,"you");let answer;if(/game|play/i.test(q))answer="Try Tic-Tac-Toe, Reaction Test, or Rock Paper Scissors in the Games section!";else if(/fact/i.test(q))answer="Fun fact: Octopuses have three hearts.";else if(/math|homework|school/i.test(q))answer="I can help explain a topic. Tell me the subject and the exact question, and I'll walk through it.";else answer="I'm the offline Dreat AI demo, so I don't have live AI knowledge yet. Try asking for a fun fact, a game idea, or help understanding a school topic.";setTimeout(()=>addMsg("aiLog","Dreat AI: "+answer),250);$("aiInput").value=""});
+function addMsg(id,text,cls=""){let el=document.createElement("div");el.className="msg "+cls;el.textContent=text;$(id).append(el);$(id).scrollTop=$(id).scrollHeight}
+$("chatForm").addEventListener("submit",e=>{e.preventDefault();let msg=$("chatInput").value.trim();if(!msg)return;let name=$("chatName").value.trim()||"Guest";addMsg("chatLog",name+": "+msg,"you");$("chatInput").value=""});
+</script>
+</body></html>
